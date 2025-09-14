@@ -1,0 +1,340 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+  <meta charset="utf-8" />  
+  <meta name="viewport" content="width=device-width,initial-scale=1" />  
+  <title>Happy Monthsary Baby 💙</title>  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">  
+  <style>  
+    /* Basic reset */  
+    * { box-sizing: border-box; margin: 0; padding: 0; }  
+    html,body { height: 100%; }  body {  
+  font-family: 'Poppins', sans-serif;  
+  overflow: hidden;  
+  background: linear-gradient(135deg, #6db3f2 0%, #1e69de 100%);  
+  color: #fff;  
+  display: flex;  
+  align-items: center;  
+  justify-content: center;  
+  text-align: center;  
+}  
+
+/* Animated decorative background (hearts + sparkles) */  
+.bg {  
+  position: fixed;  
+  inset: 0;  
+  z-index: 0;  
+  pointer-events: none;  
+  overflow: hidden;  
+  background-image:  
+    radial-gradient(circle at 10% 10%, rgba(255,255,255,0.04), transparent 15%),  
+    radial-gradient(circle at 90% 90%, rgba(255,255,255,0.03), transparent 20%);  
+}  
+
+.floating {  
+  position: absolute;  
+  will-change: transform, opacity;  
+  user-select: none;  
+  font-size: 20px;  
+  opacity: 0.95;  
+  text-shadow: 0 3px 10px rgba(0,0,0,0.25);  
+  animation: floatUp linear infinite;  
+}  
+
+@keyframes floatUp {  
+  0% { transform: translateY(20vh) rotate(0deg) scale(0.9); opacity: 0; }  
+  10% { opacity: 1; }  
+  100% { transform: translateY(-120vh) rotate(360deg) scale(1.4); opacity: 0; }  
+}  
+
+/* subtle moving gradient overlay */  
+.wave {  
+  position: absolute;  
+  inset: 0;  
+  background: linear-gradient(120deg, rgba(255,255,255,0.03), rgba(255,255,255,0.00));  
+  mix-blend-mode: overlay;  
+  animation: slowShift 12s ease-in-out infinite;  
+  z-index: 0;  
+}  
+@keyframes slowShift {  
+  0% { transform: translateX(-5%); }  
+  50% { transform: translateX(5%); }  
+  100% { transform: translateX(-5%); }  
+}  
+
+/* Main card container */  
+.card {  
+  width: 92%;  
+  max-width: 560px;  
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));  
+  border-radius: 18px;  
+  padding: 28px;  
+  backdrop-filter: blur(8px) saturate(1.05);  
+  box-shadow: 0 10px 30px rgba(14,35,80,0.35);  
+  position: relative;  
+  z-index: 2;  
+}  
+
+h1 { font-size: 26px; margin-bottom: 8px; }  
+p.lead { color: rgba(255,255,255,0.95); margin-bottom: 14px; }  
+
+input[type="password"] {  
+  width: 65%;  
+  padding: 12px 14px;  
+  border-radius: 12px;  
+  border: 1px solid rgba(255,255,255,0.12);  
+  outline: none;  
+  font-size: 18px;  
+  text-align: center;  
+  background: rgba(255,255,255,0.06);  
+  color: #fff;  
+}  
+
+button.btn {  
+  margin-top: 14px;  
+  padding: 10px 18px;  
+  border-radius: 12px;  
+  border: none;  
+  background: #fff;  
+  color: #1e69de;  
+  font-weight: 600;  
+  cursor: pointer;  
+  transition: transform .18s ease, box-shadow .18s ease;  
+}  
+button.btn:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(30,105,222,0.14); }  
+
+.hint { margin-top: 8px; color: rgba(255,255,255,0.85); font-size: 14px; }  
+
+.error { color: #ffd1d1; margin-top: 10px; }  
+
+/* Envelope styling */  
+.envelope-wrap { margin-top: 6px; }  
+.envelope {  
+  margin: 16px auto;  
+  width: 220px;  
+  height: 130px;  
+  position: relative;  
+  cursor: pointer;  
+  transform-origin: center;  
+  transition: transform .25s ease;  
+  border-radius: 8px;  
+  box-shadow: 0 18px 40px rgba(10,30,90,0.35);  
+}  
+
+.envelope .body {  
+  position: absolute;  
+  inset: 0;  
+  background: linear-gradient(180deg,#2b7df0,#1e69de);  
+  border-radius: 8px;  
+  z-index: 1;  
+  overflow: hidden;  
+}  
+
+.envelope .flap {  
+  position: absolute;  
+  left: 0;  
+  right: 0;  
+  top: -6px;  
+  height: 0;  
+  border-left: 110px solid transparent;  
+  border-right:110px solid transparent;  
+  border-bottom: 70px solid rgba(255,255,255,0.06);  
+  transform-origin: top center;  
+  z-index: 2;  
+  transition: transform .45s cubic-bezier(.2,.9,.3,1);  
+  filter: drop-shadow(0 6px 18px rgba(0,0,0,0.25));  
+}  
+
+.envelope .label {  
+  position: absolute;  
+  top: 48%;  
+  left: 50%;  
+  transform: translate(-50%,-50%);  
+  color: #fff;  
+  font-weight: 700;  
+  z-index: 3;  
+  letter-spacing: 0.2px;  
+  text-shadow: 0 3px 18px rgba(0,0,0,0.25);  
+}  
+
+.envelope:hover { transform: translateY(-4px) scale(1.02); }  
+
+/* letter content area */  
+.letter-box {  
+  text-align: left;  
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.94));  
+  color: #1b2530;  
+  padding: 22px;  
+  border-radius: 12px;  
+  box-shadow: 0 12px 40px rgba(10,30,80,0.12);  
+  font-size: 16px;  
+  line-height: 1.6;  
+  max-height: 60vh;  
+  overflow: auto;  
+}  
+
+.signature { text-align: right; font-weight: 700; margin-top: 12px; color: #0b2b56; }  
+
+/* small responsive */  
+@media (max-width:480px) {  
+  .envelope { width: 84%; height: 110px; }  
+  input[type="password"] { width: 78%; }  
+  .card { padding: 18px; border-radius: 14px; }  
+}
+
+  </style>  
+</head>  
+<body>    <!-- animated decorative layer -->    <div class="bg" id="bgLayer">  
+    <div class="wave"></div>  
+  </div>    <div class="card" id="mainCard">  
+    <!-- PIN page -->  
+    <div id="pinPage">  
+      <h1>Welcome, My Baby 💙</h1>  
+      <p class="lead">Enter our secret code to unlock your surprise 🧸</p>  
+      <input type="password" id="pinInput" maxlength="4" placeholder="****" />  
+      <div>  
+        <button class="btn" onclick="checkPin()">Submit</button>  
+      </div>  
+      <div class="hint">Hint: The day our journey began 💙</div>  
+      <div id="pinError" class="error"></div>  
+    </div>  <!-- envelope page (hidden initially) -->  
+<div id="envelopePage" style="display:none;">  
+  <h1>You’ve unlocked a love letter 💙</h1>  
+  <p class="lead">Tap the envelope to open it ✉️</p>  
+  <div class="envelope-wrap">  
+    <div class="envelope" id="envelope" onclick="openEnvelope()">  
+      <div class="flap" id="envelopeFlap" style="border-bottom-color: rgba(255,255,255,0.06)"></div>  
+      <div class="body"></div>  
+      <div class="label">Open Me 💌</div>  
+    </div>  
+  </div>  
+</div>  
+
+<!-- letter page (hidden initially) -->  
+<div id="letterPage" style="display:none;">  
+  <h1>Happy 2nd Monthsary, Baby! 💙🌸</h1>  
+  <div class="letter-box">  
+    <pre id="letterText" style="font-family: inherit; white-space: pre-wrap; margin:0; padding:0; background:transparent; border:0;">
+
+Hello My Baby 💙,
+
+Happy 2nd Monthsary! 🥰 Every day with you is a blessing I never thought I’d have.
+When I first met you, I didn’t expect you would become the most important person in my life —
+but love really surprises us when we least expect it. 💌
+
+I may not be perfect, and I may not have everything you want in a man.
+I may not be your first, but I promise if I’m your last, I’ll never leave.
+I’ll always be here — your naughty, sweet, and loving boyfriend who will stand by you and support you in everything. 💕
+
+I know I can be strict sometimes (I worry about what you eat sometimes 😅),
+but it’s only because I care so much about you.
+I don’t want you to get sick when I can’t be by your side to take care of you.
+So please, always listen to me, because everything I say is for your own good. 💙
+
+Baby, I might not be the best man,
+but every day I’m trying to be better — for you, for us, for our future.
+If ever you feel sad or have problems, don’t carry them alone — tell me.
+I’ll always be here, ready to listen and hold you, even from afar. 🥺💖
+
+You are the most precious and most important person in my life.
+And no words will ever be enough to express how much I LOVE YOU. 💙🧸🌸
+
+MWUAPSSSSSSSSS! 💙💙💙
+</pre>
+
+<div class="signature">— Your Boyfriend</div>  
+  </div>  
+</div>
+
+  </div>    <script>  
+    /* ---------- PIN logic ---------- */  
+    const correctPin = "0714"; // July 14  
+    const pinInput = document.getElementById('pinInput');  
+    const pinError = document.getElementById('pinError');  
+    function checkPin(){  
+      const v = pinInput.value.trim();  
+      if(v === correctPin){  
+        // show envelope page  
+        document.getElementById('pinPage').style.display = 'none';  
+        document.getElementById('envelopePage').style.display = 'block';  
+      } else {  
+        pinError.textContent = "Wrong PIN, try again my love 💙";  
+      }  
+    }  
+  
+    /* ---------- Envelope animation then letter ---------- */  
+    let envelopeOpened = false;  
+    function openEnvelope(){  
+      if(envelopeOpened) return;  
+      envelopeOpened = true;  
+      const flap = document.getElementById('envelopeFlap');  
+      // animate flap to open  
+      flap.style.transform = 'rotateX(-160deg) translateY(-8px)';  
+      flap.style.transition = 'transform .7s cubic-bezier(.2,.9,.3,1)';  
+      // small delay, then reveal letter  
+      setTimeout(() => {  
+        document.getElementById('envelopePage').style.display = 'none';  
+        document.getElementById('letterPage').style.display = 'block';  
+        startTypewriter();  
+      }, 900);  
+    }  
+  
+    /* ---------- Typewriter for letter (keeps letter text unchanged) ---------- */  
+    function startTypewriter(){  
+      const pre = document.getElementById('letterText');  
+      const full = pre.textContent.trim();  
+      pre.textContent = '';  
+      let i = 0;  
+      const speed = 24; // ms per char  
+      function step(){  
+        if(i < full.length){  
+          pre.textContent += full.charAt(i);  
+          i++;  
+          setTimeout(step, speed);  
+        } else {  
+          // done  
+        }  
+      }  
+      step();  
+    }  
+  
+    /* ---------- Animated background elements (start immediately) ---------- */  
+    const bg = document.getElementById('bgLayer');  
+  
+    function spawnFloating(){  
+      // create a few different decorative icons for variety  
+      const choices = ['💙','🤍','✨','🌟','💫'];  
+      const el = document.createElement('div');  
+      el.className = 'floating';  
+      el.textContent = choices[Math.floor(Math.random()*choices.length)];  
+      const size = 12 + Math.random()*36; // px  
+      el.style.fontSize = size + 'px';  
+      el.style.left = (Math.random()*100) + 'vw';  
+      el.style.bottom = (-20 - Math.random()*60) + 'px';  
+      // random duration so they float asynchronously  
+      const dur = 6 + Math.random()*8;  
+      el.style.animationDuration = dur + 's';  
+      el.style.opacity = 0;  
+      bg.appendChild(el);  
+      // auto remove when done  
+      setTimeout(() => {  
+        if(el && el.parentNode) el.parentNode.removeChild(el);  
+      }, (dur+0.6)*1000);  
+    }  
+  
+    // spawn periodically, faster to make it lively  
+    setInterval(spawnFloating, 450);  
+    // spawn a few at the start  
+    for(let k=0;k<6;k++) setTimeout(spawnFloating, k*200);  
+  
+    /* ---------- small keyboard 'enter' convenience ---------- */  
+    pinInput.addEventListener('keyup', function(e){  
+      if(e.key === 'Enter') checkPin();  
+    });  
+  
+    /* Keep layout centered on resize */  
+    window.addEventListener('resize', () => {  
+      // nothing else needed right now  
+    });  
+  
+  </script>  </body>  
+</html>
